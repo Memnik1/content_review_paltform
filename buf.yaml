@@ -1,0 +1,16 @@
+version: v2
+name: buf.build/Memnik1/content_review_platform
+
+deps:
+  - buf.build/googleapis/googleapis
+
+lint:
+  use:
+    - STANDARD
+  except:
+    - FIELD_NOT_REQUIRED
+  disallow_comment_ignores: true
+
+breaking:
+  use:
+    - FILE

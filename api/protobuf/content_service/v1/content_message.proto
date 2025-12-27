@@ -1,0 +1,17 @@
+syntax = "proto3";
+package content_service.v1;
+option go_package = "github.com/Memnik1/content_review_platform/api/content_service/v1";
+import "google/protobuf/timestamp.proto";
+
+
+message ContentCreated {
+  string ContentID = 1;
+  string AuthorID = 2;
+  string Title = 3;
+  string Body = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message BannedWordsList {
+  repeated string words = 1;
+}

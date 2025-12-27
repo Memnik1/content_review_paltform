@@ -1,0 +1,10 @@
+packages:
+  github.com/Memnik1/content_review_platform/internal/content_service/internal/service/content:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "mocks.go"
+      pkgname: "mocks"
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      ContentStore: {}
+      EventPublisher: {}

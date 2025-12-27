@@ -1,0 +1,34 @@
+syntax = "proto3";
+package content_service.v1;
+option go_package = "github.com/Memnik1/content_review_platform/api/content_service/v1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service ContentService {
+  rpc GetContent(GetContentRequest) returns (ContentResponse);
+  rpc UpdateStatus(UpdateStatusRequest) returns (google.protobuf.Empty);
+}
+
+enum StatusEnum{
+  APPROVE = 0;
+  REJECT = 1;
+}
+
+message GetContentRequest{
+  string content_id = 1;
+}
+
+message ContentResponse{
+  string id = 1;
+  string author_id = 2;
+  string title = 3;
+  string body = 4;
+  StatusEnum status = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message UpdateStatusRequest{
+  string content_id = 1;
+  StatusEnum status = 2;
+}
